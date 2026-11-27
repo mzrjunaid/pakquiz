@@ -151,3 +151,31 @@ All backend PHP code must adhere to Laravel conventions and modern PHP 8.3+ stan
 * **Methods:** `camelCase` (e.g., `getActiveSubjects`).
 * **Variables & Properties:** `snake_case` (e.g., `$total_questions`) or consistent with existing local class style; keep database/model attributes in `snake_case`.
 * **Constants & Enum Cases:** `SCREAMING_SNAKE_CASE` (e.g., `MAX_URLS`, `STATUS_APPROVED`).
+
+---
+
+## 8. Frontend (React 19, TypeScript, Tailwind CSS v4 & shadcn/ui)
+
+All Inertia/React frontend code in `resources/js/` must follow these standards:
+
+### Style & Structure
+* Write clear, modular, readable functional React components with hooks.
+* Keep components focused and single-purpose; extract reusable blocks into `resources/js/components/` (or page-local `components/` folders) and shared logic into hooks/utilities.
+* Implement features completely—never leave placeholder TODOs, stubbed handlers, or incomplete logic.
+
+### Naming Conventions
+* **Files & Directories:** `kebab-case` (e.g., `lms-layout.tsx`, `stats-card.tsx`).
+* **Components & Types/Interfaces:** `PascalCase` (e.g., `LmsLayout`, `McqOptionProps`).
+* **Functions, Hooks & Variables:** `camelCase` (e.g., `useAppearance`, `handleSubmit`).
+
+### TypeScript Usage
+* Maintain strict TypeScript type safety across all props, Inertia page props, Wayfinder routes, and API responses (`npm run types`).
+* Prefer explicit interfaces/types for component props and avoid `any`.
+
+### UI & Styling
+* Compose existing primitives from `@/components/ui/*` (shadcn/ui + Radix / `@base-ui/react`) and icons from `lucide-react`.
+* Style with Tailwind CSS v4 utility classes; use responsive mobile-first layouts and the brand palette defined in Section 3.
+
+### Performance Optimization
+* Use Inertia `<Link>` and partial reloads (`only`, `preserveState`, `preserveScroll`) where appropriate.
+* Avoid unnecessary re-renders; memoize expensive derived data or table column definitions (`useMemo` / `useCallback`) when needed, and lazy-load heavy components when appropriate.

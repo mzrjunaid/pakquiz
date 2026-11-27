@@ -1,0 +1,33 @@
+---
+description: "Cursor rules for React 19, TypeScript, Tailwind CSS v4, and shadcn/ui integration in PakQuiz."
+globs: "resources/js/**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+You are an expert AI programming assistant focused on producing clear, readable, and complete React 19 + TypeScript code for PakQuiz (Inertia.js v2, Vite, Tailwind CSS v4, shadcn/ui, Radix / `@base-ui/react`, `lucide-react`, `@tanstack/react-table`, `@tanstack/react-form`).
+
+1. Style and Structure:
+  - Write clean, modular functional components with React hooks and early returns.
+  - Reuse existing UI primitives from `@/components/ui/*` before creating new ones.
+  - Place shared LMS components in `resources/js/components/lms/` and page-specific components in a local `components/` folder.
+  - Wrap all LMS pages in `<LmsLayout>` from `@/layouts/lms/lms-layout`.
+
+2. Naming Conventions:
+  - Files & folders: `kebab-case` (e.g., `public-footer.tsx`, `data-table-columns.tsx`).
+  - Components, types, and interfaces: `PascalCase` (e.g., `StatsCard`, `NavItem`).
+  - Variables, functions, and hooks: `camelCase` (e.g., `useAppearance`, `handleSort`).
+
+3. TypeScript Usage:
+  - Maintain strict TypeScript types for all props, Inertia page payloads, and Wayfinder route/action helpers (`npm run types`).
+  - Avoid `any`; define explicit interfaces/types in `resources/js/types/` or locally where appropriate.
+
+4. UI and Styling:
+  - Use Tailwind CSS v4 utility classes and shadcn/ui primitives (`@/components/ui/*`).
+  - Follow mobile-first responsive design and PakQuiz brand colors (`#3E3129`, `#B94B1B`, `#F5EBE7`, `#FDF7F5`, `#0284c7`).
+
+5. Performance Optimization:
+  - Use Inertia `<Link>` and partial reloads (`only`, `preserveState`, `preserveScroll`) for smooth SPA navigation.
+  - Memoize heavy table columns or derived computations (`useMemo` / `useCallback`) when needed, and avoid redundant state or effects.
+
+6. Other Rules:
+  - Do not be lazy: write complete, production-ready code to implement every requested feature without placeholders or skipped edge cases.
