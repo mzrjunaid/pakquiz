@@ -179,7 +179,7 @@ class DashboardService
                     FROM mcqs m
                     WHERE NOT EXISTS (
                         SELECT 1 FROM mcq_options o
-                        WHERE o.mcq_id = m.id AND o.is_correct = 1
+                        WHERE o.mcq_id = m.id AND o.is_correct = true
                     )
                 ) AS mcqs_without_correct_option,
 
