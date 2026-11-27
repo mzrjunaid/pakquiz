@@ -293,11 +293,14 @@ Route::name('public.')->group(function () {
     Route::name('subject.')->group(function () {
         Route::livewire('/subjects', 'pages::subjects.index')->name('index');
 
+        Route::livewire('/subjects/{subject:slug}', 'pages::subjects.show');
         Route::livewire('/{subject:slug}', 'pages::subjects.show')->name('show');
 
         Route::name('topic.')->group(function () {
+            Route::get('/subjects/{subject:slug}/topics', [SubjectController::class, 'topics']);
             Route::get('/{subject:slug}/topics', [SubjectController::class, 'topics'])
                 ->name('index');
+            Route::livewire('/subjects/{subject:slug}/{topic:slug}', 'pages::topics.show');
             Route::livewire('/{subject:slug}/{topic:slug}', 'pages::topics.show')->name('show');
         });
     });

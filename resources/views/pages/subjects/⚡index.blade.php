@@ -94,8 +94,8 @@ new class extends Component
                 </ol>
             </nav>
             <h1 class="text-lg md:text-xl lg:text-2xl font-semibold md:font-bold" wire:ignore.self
-                title="{{ $pageIntro->title }}">
-                {!! str($pageIntro->title)->title() !!}
+                title="{{ $pageIntro?->title ?? 'Exam Subjects' }}">
+                {!! str($pageIntro?->title ?? 'Exam Subjects')->title() !!}
             </h1>
         </div>
         <div class="space-y-2 w-full md:w-1/3">
@@ -106,7 +106,7 @@ new class extends Component
 
     <x-slot:pageMain>
         <div class="prose prose-sm md:prose-base lg:prose-lg space-y-3 max-w-none w-full">
-            {!! str($pageIntro->description)->markdown() !!}
+            {!! str($pageIntro?->description ?? '')->markdown() !!}
         </div>
         <div class="relative mt-4 md:mt-6">
             <x-loading target="gotoPage, nextPage, previousPage" message="Loading Subjects..." />
