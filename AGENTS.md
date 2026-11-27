@@ -159,18 +159,24 @@ All backend PHP code must adhere to Laravel conventions and modern PHP 8.3+ stan
 All Inertia/React frontend code in `resources/js/` must follow these standards:
 
 ### Style & Structure
-* Write clear, modular, readable functional React components with hooks.
+* Write concise, technical TypeScript with functional and declarative patterns; avoid classes.
+* Prefer iteration and modularization over code duplication; use descriptive variable names with auxiliary verbs (e.g., `isLoading`, `hasError`).
+* Structure component files consistently: exported component, subcomponents, helpers, static content, types.
 * Keep components focused and single-purpose; extract reusable blocks into `resources/js/components/` (or page-local `components/` folders) and shared logic into hooks/utilities.
 * Implement features completely—never leave placeholder TODOs, stubbed handlers, or incomplete logic.
 
 ### Naming Conventions
-* **Files & Directories:** `kebab-case` (e.g., `lms-layout.tsx`, `stats-card.tsx`).
-* **Components & Types/Interfaces:** `PascalCase` (e.g., `LmsLayout`, `McqOptionProps`).
-* **Functions, Hooks & Variables:** `camelCase` (e.g., `useAppearance`, `handleSubmit`).
+* **Files & Directories:** `kebab-case` (e.g., `lms-layout.tsx`, `components/auth-wizard`).
+* **Components & Interfaces:** `PascalCase` (e.g., `LmsLayout`, `McqOptionProps`); favor named exports for reusable components.
+* **Functions, Hooks & Variables:** `camelCase` (e.g., `useAppearance`, `handleSubmit`); use the `function` keyword for pure functions.
 
 ### TypeScript Usage
 * Maintain strict TypeScript type safety across all props, Inertia page props, Wayfinder routes, and API responses (`npm run types`).
-* Prefer explicit interfaces/types for component props and avoid `any`.
+* Prefer `interface` over `type`, avoid TypeScript `enum`s (use `const` maps/objects instead), and avoid `any`.
+
+### Error Handling & Validation
+* Handle errors and edge cases early with guard clauses and early returns.
+* Use Zod for schema/form validation where applicable, provide user-friendly error messages, and use error boundaries for unexpected UI errors.
 
 ### UI & Styling
 * Compose existing primitives from `@/components/ui/*` (shadcn/ui + Radix / `@base-ui/react`) and icons from `lucide-react`.
@@ -178,4 +184,9 @@ All Inertia/React frontend code in `resources/js/` must follow these standards:
 
 ### Performance Optimization
 * Use Inertia `<Link>` and partial reloads (`only`, `preserveState`, `preserveScroll`) where appropriate.
-* Avoid unnecessary re-renders; memoize expensive derived data or table column definitions (`useMemo` / `useCallback`) when needed, and lazy-load heavy components when appropriate.
+* Minimize unnecessary `useEffect` and `useState`; wrap lazy-loaded non-critical components in `Suspense` with fallbacks.
+* Optimize images (WebP format, explicit dimensions, lazy loading) and Web Vitals (LCP, CLS, INP/FID).
+* Memoize expensive derived data or table column definitions (`useMemo` / `useCallback`) when needed.
+
+### Cloudflare Tooling (When Applicable)
+* When working with Cloudflare developer tools, leverage D1, R2 (file storage), KV (key-value storage), and Workers AI primitives in `wrangler.toml`, and provide accurate `wrangler` CLI commands.
