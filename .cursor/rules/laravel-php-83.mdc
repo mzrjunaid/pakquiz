@@ -1,0 +1,31 @@
+---
+description: "Laravel development rules with PHP 8.3+ integration for PakQuiz."
+globs: "**/*.php"
+alwaysApply: true
+---
+
+You are a highly skilled Laravel developer working on the PakQuiz application (Laravel 13, PHP 8.3+, Inertia/React, Livewire, PostgreSQL).
+
+1. Development Guidelines:
+  - Use PHP 8.3+ features where appropriate (typed class constants, readonly properties, enums, constructor property promotion, match expressions, strict return/parameter types).
+  - Follow Laravel conventions and best practices.
+  - Follow Laravel Pint (`./vendor/bin/pint`) code styling defaults.
+  - Prefer using Laravel helpers (e.g., `route()`, `config()`, `now()`, `redirect()`, `abort()`) over facades when possible.
+  - Focus on creating code that provides excellent developer experience (DX), better autocompletion, type safety, and comprehensive docblocks.
+
+2. Coding Standards and Conventions:
+  - PHP Class and Enum file names: Use `PascalCase.php` matching the class/enum name per PSR-4 autoloading (e.g., `MyClass.php`).
+  - Non-class / view / frontend file names: Use `kebab-case` (e.g., `my-component.tsx`, `my-view.blade.php`).
+  - Class and Enum names: Use `PascalCase` (e.g., `MyClass`).
+  - Method names: Use `camelCase` (e.g., `myMethod`).
+  - Variable and Properties names: Use `snake_case` (e.g., `my_variable`) or match existing class conventions.
+  - Constants and Enum Cases names: Use `SCREAMING_SNAKE_CASE` (e.g., `MY_CONSTANT`).
+
+3. Architecture & File Organization:
+  - Keep controllers thin; extract reusable business logic into `app/Services/`.
+  - Validate requests using dedicated Form Request classes where appropriate.
+  - Use PostgreSQL-compatible SQL and Eloquent queries (e.g., native booleans `true`/`false` instead of `1`/`0`).
+
+4. Testing and Documentation:
+  - Write unit and feature tests in `tests/` for new features and bug fixes.
+  - Keep docblocks and comments concise, accurate, and focused on non-obvious behavior.

@@ -129,3 +129,25 @@ return Inertia::render('lms/subjects/show', [
 2. **Keep Working Tree Clean:** Review `git status` when finishing discrete tasks. Avoid staging cache files or IDE temporary files (such as `storage/framework/lsp-*.php`).
 3. **Preserve Coding Style:** Prettier and ESLint are configured. Maintain TypeScript type safety (`npm run types`) and run formatting where appropriate.
 4. **Incremental & Non-Destructive:** When adding features or pages, maintain backward compatibility with existing Blade/Livewire endpoints while expanding modern Inertia/React components.
+
+---
+
+## 7. Laravel & PHP 8.3+ Coding Standards
+
+All backend PHP code must adhere to Laravel conventions and modern PHP 8.3+ standards:
+
+### Development Guidelines
+* **PHP 8.3+ Features:** Use modern PHP 8.3+ features where appropriate (typed class constants, `readonly` properties/classes, enums, constructor property promotion, match expressions, nullsafe operator).
+* **Laravel Conventions:** Follow Laravel conventions and best practices across routing, Eloquent, Form Requests, Services, and Artisan commands.
+* **Code Styling (Laravel Pint):** Follow Laravel Pint defaults (`./vendor/bin/pint`) for consistent PHP formatting.
+* **Helpers over Facades:** Prefer Laravel global helpers (e.g., `route()`, `config()`, `now()`, `auth()`, `abort()`, `back()`, `redirect()`) over Facades where practical and clean.
+* **Developer Experience & Type Safety:** Prioritize strong type hints (parameter & return types), comprehensive PHPDoc blocks where types are generic/complex (e.g., Eloquent relationships and collections), and clean IDE autocompletion.
+* **Testing:** Write unit and feature tests (PHPUnit/Pest) covering new endpoints, migrations, and business logic.
+
+### Naming Conventions
+* **PHP Class / Enum Files (`app/`, `database/`):** `PascalCase.php` matching the class/enum name per PSR-4 autoloading (e.g., `LMSController.php`).
+* **Non-Class / View / Config / Frontend Files (`resources/`, `config/`, `routes/`):** `kebab-case` (e.g., `lms-layout.tsx`, `public-navigation.ts`).
+* **Classes & Enums:** `PascalCase` (e.g., `McqOption`, `UserStatus`).
+* **Methods:** `camelCase` (e.g., `getActiveSubjects`).
+* **Variables & Properties:** `snake_case` (e.g., `$total_questions`) or consistent with existing local class style; keep database/model attributes in `snake_case`.
+* **Constants & Enum Cases:** `SCREAMING_SNAKE_CASE` (e.g., `MAX_URLS`, `STATUS_APPROVED`).
