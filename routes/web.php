@@ -248,6 +248,22 @@ Route::middleware('throttle:30,1')->get('/api/search-suggestions', [SearchContro
 
 require __DIR__ . '/settings.php';
 
+Route::get('/sitemap', function () {
+    return redirect('/sitemap.xml', 301);
+})->name('sitemap');
+
+Route::get('/sitemap.xml', function () {
+    if (file_exists(public_path('sitemap.xml'))) {
+        return response()->file(public_path('sitemap.xml'), [
+            'Content-Type' => 'text/xml; charset=utf-8'
+        ]);
+    }
+    \Illuminate\Support\Facades\Artisan::call('sitemap:generate');
+    return response()->file(public_path('sitemap.xml'), [
+        'Content-Type' => 'text/xml; charset=utf-8'
+    ]);
+})->name('sitemap.xml');
+
 
 
 

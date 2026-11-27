@@ -41,6 +41,7 @@ return [
             ['title' => 'Privacy Policy', 'link' => '/privacy-policy'],
             ['title' => 'Terms of Service', 'link' => '/terms-of-service'],
             ['title' => 'Join Us', 'link' => '/join-us'],
+            ['title' => 'Sitemap', 'link' => '/sitemap'],
         ],
     ]
 ];

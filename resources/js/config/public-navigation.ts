@@ -46,6 +46,10 @@ export const generalNavItems: NavItem[] = [
         title: 'Join Us',
         href: joinUs(),
     },
+    {
+        title: 'Sitemap',
+        href: '/sitemap',
+    },
 ];
 
 export const subjectsNavItems: NavItem[] = [
