@@ -55,10 +55,6 @@ export default defineConfig({
     tailwindcss(),
     wayfinder({
       formVariants: true,
-      patterns: ['admin/**/*', 'admin.*'],
-      path: 'app/Http/Controllers/Admin',
-      routes: true,
-      actions: true,
     }),
   ],
   esbuild: {

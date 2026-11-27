@@ -146,7 +146,9 @@ new class extends Component {
                     </div>
                 </div>
                 <div class="hidden lg:block">
-                    <x-mcq-card :mcq="$heroSectionMcqs[0]" :idx="0" :route="route('public.mcqs.show', $heroSectionMcqs[0]['slug'])" />
+                    @if(isset($heroSectionMcqs[0]))
+                        <x-mcq-card :mcq="$heroSectionMcqs[0]" :idx="0" :route="route('public.mcqs.show', $heroSectionMcqs[0]['slug'])" />
+                    @endif
                 </div>
             </div>
         </section>
