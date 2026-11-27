@@ -43,7 +43,7 @@ new class extends Component
 
         $papers = Paper::query()
             ->select('id', 'name', 'slug', 'description', 'created_at', 'department_id', 'subject_id', 'testing_service_id', 'schedule_at', 'paper_year')
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->where('department_id', $this->department->id)
             ->with(['department:id,name,slug', 'subject:id,name,slug', 'testingService:id,short_name,slug'])
             ->withCount('mcqs')
@@ -58,7 +58,7 @@ new class extends Component
 
         $suggestedPapers = Paper::query()
             ->select('id', 'name', 'slug', 'description', 'created_at', 'department_id', 'subject_id', 'testing_service_id', 'schedule_at', 'paper_year')
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->with(['department:id,name,slug', 'subject:id,name,slug', 'testingService:id,short_name,slug'])
             ->withCount('mcqs')
             ->has('mcqs', '>', 0)

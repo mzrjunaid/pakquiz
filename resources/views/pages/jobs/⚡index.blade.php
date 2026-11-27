@@ -46,7 +46,7 @@ new class extends Component
                 'description',
                 'created_at',
             )
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->with(['department:id,name,slug', 'testingService:id,short_name,slug'])
             ->latest('closing_date')
             ->paginate($limit)

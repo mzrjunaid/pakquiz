@@ -53,11 +53,10 @@ new class extends Component
 
         $papers = Paper::query()
             ->select('id', 'name', 'slug', 'testing_service_id', 'paper_year', 'subject_id', 'department_id', 'created_by', 'is_active')
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->withCount('mcqs')
             ->with(['department:id,name,slug', 'subject:id,name,slug', 'testingService:id,short_name,slug'])
             ->has('mcqs', '>', 0)
-            ->where('is_active', '=', '1')
             ->latest()
             ->take(5)
             ->get();

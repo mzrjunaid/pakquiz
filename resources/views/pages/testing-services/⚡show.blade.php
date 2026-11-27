@@ -25,7 +25,7 @@ new class extends Component
     {
         $limit = min(max((int) $this->perPage, 5), 100);
         $papers = $this->testingService->papers()->select('id', 'name', 'slug', 'description', 'created_at', 'department_id', 'subject_id', 'schedule_at', 'paper_year')
-            ->where('is_active', 1)
+            ->where('is_active', true)
             ->with(['department:id,name,slug', 'subject:id,name,slug'])
             ->withCount('mcqs')
             ->has('mcqs', '>', 0)
